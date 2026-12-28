@@ -1,0 +1,11 @@
+{
+  "name": "whoop-connector",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/worker.js --bundle --minify --format=esm --platform=neutral --main-fields=module,main --conditions=workerd,import --external:cloudflare:* --legal-comments=none --outfile=../worker.js",
+    "test": "node test/e2e.mjs ../worker.js"
+  },
+  "dependencies": { "@cloudflare/workers-oauth-provider": "1.5.0" },
+  "devDependencies": { "@modelcontextprotocol/sdk": "1.32.3", "esbuild": "0.28.2", "miniflare": "4.20260730.0" }
+}
